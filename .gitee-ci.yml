@@ -1,0 +1,35 @@
+# 水哪吒净水 — Gitee 自动构建部署流水线
+# 每次 push 到 master → 自动构建 → 部署到 Gitee Pages
+
+version: '1.0'
+
+name: 水哪吒净水-自动部署
+
+# 触发器：推送到 master 时自动运行
+triggers:
+  push:
+    branches:
+      - master
+
+# 构建环境（Linux）
+stages:
+  - name: 安装依赖并构建
+    image: node:22
+    steps:
+      - name: 安装 pnpm
+        run: npm install -g pnpm
+      - name: 安装依赖
+        run: pnpm install --no-frozen-lockfile
+      - name: 构建
+        run: npx vite build
+      - name: 验证产物
+        run: ls -la dist/
+
+  - name: 部署到 Gitee Pages
+    image: gitee/pages-deploy
+    steps:
+      - name: 部署
+        deploy:
+          type: pages
+          artifact: dist/
+          branch: pages

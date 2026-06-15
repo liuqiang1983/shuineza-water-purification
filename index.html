@@ -1,13 +1,6 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="zh-CN">
-  <script src="https://lf-cdn.coze.cn/obj/unpkg/coze-space/page-editor-general-web/0.1.0-alpha.274555/dist/umd/index.js"></script><script src="https://lf-cdn.coze.cn/obj/unpkg/coze-webapp/console-bridge/0.0.1-alpha.22488f/dist/index.js"></script><script src="https://lf-cdn.coze.cn/obj/unpkg/coze-webapp/history-bridge/0.0.1-alpha.10bbfe/dist/index.min.js"></script><head>
-    <script type="module">import { injectIntoGlobalHook } from "/@react-refresh";
-injectIntoGlobalHook(window);
-window.$RefreshReg$ = () => {};
-window.$RefreshSig$ = () => (type) => type;</script>
-
-    <script type="module" src="/@vite/client"></script>
-
+  <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="description" content="水哪吒净水 - 喝好水，找水哪吒" />
@@ -20,7 +13,6 @@ window.$RefreshSig$ = () => (type) => type;</script>
     <link rel="manifest" href="/manifest.json" />
     <title>水哪吒净水 - 喝好水，找水哪吒</title>
     <style>
-      /* 安全区域适配 */
       :root {
         --sat: env(safe-area-inset-top);
         --sar: env(safe-area-inset-right);
@@ -38,16 +30,11 @@ window.$RefreshSig$ = () => (type) => type;</script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
     <script>
-      // 注册 Service Worker
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
           navigator.serviceWorker.register('/sw.js')
-            .then((registration) => {
-              console.log('SW registered: ', registration);
-            })
-            .catch((registrationError) => {
-              console.log('SW registration failed: ', registrationError);
-            });
+            .then(r => console.log('SW registered'))
+            .catch(e => console.log('SW registration failed'));
         });
       }
     </script>
