@@ -4,3 +4,4 @@ dist-server/
 .vite/
 *.local
 .DS_Store
+.vercel
